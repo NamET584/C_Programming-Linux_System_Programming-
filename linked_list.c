@@ -40,6 +40,17 @@ Node* insert_back(Node **tail, int value) {
     temp->next = new_node;
     return new_node;
 }
+Node* reverse(Node **head) {
+    Node* curr = *head, *prev = NULL, *next;
+    while (curr != NULL) {
+        next = curr->next;
+        curr->next = prev;
+        // move pointer one positions head
+        prev = curr;
+        curr = next;
+    }
+    return prev;
+}
 Node* delete_by_value(Node **head, int value) {
     Node* temp = *head;
     Node* prev = NULL;
@@ -79,6 +90,10 @@ int main() {
     }
     else { printf("Can't find node "); }
     
+    head = reverse(&head);
+    printf("After reverse: ");
+    print_list(head);
+
     delete_by_value(&head, 50);
     print_list(head);
 
